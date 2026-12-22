@@ -1,46 +1,43 @@
-# IAM Automation with PowerShell
+# IAM Automation | PowerShell & Active Directory
 
-## Overview
-This project demonstrates the use of **PowerShell scripts** to automate **Identity and Access Management (IAM)** tasks, such as user provisioning, role assignments, and access management. It showcases how automation can improve efficiency and security in managing user access.
+A portfolio lab for exploring identity provisioning, directory group assignment and access reporting.
 
-## Key Features
-- **User Provisioning**: Automate the creation of user accounts in Active Directory.
-- **Role Assignments**: Assign roles to users based on their job functions.
-- **Access Management**: Generate reports on user access permissions.
+## Workflow
 
-## Use Cases
-- Enterprise environments requiring efficient user management.
-- Organizations looking to enforce role-based access control (RBAC).
-- Compliance with security standards like GDPR and HIPAA.
+```mermaid
+flowchart LR
+ C[CSV input] --> V[Validate identity]
+ V --> P[Provision account]
+ P --> G[Assign approved groups]
+ G --> R[Access report]
+```
 
-## Technologies Used
-- **PowerShell**: For scripting and automation.
-- **Active Directory (AD)**: For user and role management.
-- **CSV Files**: For storing user data and role assignments.
+## Getting started
 
-## How It Works
-1. The PowerShell scripts read user data from a CSV file.
-2. User accounts are created in Active Directory.
-3. Roles are assigned to users based on predefined rules.
-4. Access reports are generated for auditing purposes.
+```bash
+git clone https://github.com/rishi9cyber/IAM-Automation-Powershell.git
+```
 
-## Code Examples
+Review the PowerShell files and sample `Users.csv`. The directory operations require Windows PowerShell or a compatible environment with the ActiveDirectory module, a disposable AD lab and appropriately delegated permissions.
 
-### PowerShell Script for User Provisioning
-```powershell
-# user-provisioning.ps1
-Import-Module ActiveDirectory
+| File | Purpose |
+|---|---|
+| `Users.csv` | Example input |
+| `role-assignments.ps1` | Group assignment example |
+| `Access-reports.ps1` | Access reporting example |
 
-$users = Import-Csv -Path "users.csv"
+## Security considerations
 
-foreach ($user in $users) {
-    New-ADUser -Name "$($user.FirstName) $($user.LastName)" `
-               -GivenName $user.FirstName `
-               -Surname $user.LastName `
-               -SamAccountName $user.Username `
-               -UserPrincipalName "$($user.Username)@example.com" `
-               -EmailAddress $user.Email `
-               -AccountPassword (ConvertTo-SecureString "P@ssw0rd!" -AsPlainText -Force) `
-               -Enabled $true
-    Write-Host "User $($user.Username) created successfully."
-}
+- Inspect every script before running it; existing examples may change directory state.
+- Never reuse example passwords or commit credentials.
+- Use securely supplied unique credentials and least-privilege delegated access.
+- Validate input and approvals before provisioning or changing memberships.
+- Use synthetic identities only.
+
+## Improvement roadmap
+
+Add dry-run support, input validation, idempotency, structured audit logging, error handling and Pester tests. These controls are proposed improvements and are not claimed to be implemented.
+
+## Scope
+
+Learning examples only. Do not run against a production directory. This documentation update does not modify or validate the scripts.
